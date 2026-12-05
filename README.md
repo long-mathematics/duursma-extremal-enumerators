@@ -1,6 +1,6 @@
 # Duursma’s Riemann hypothesis for extremal weight enumerators
 
-[Read the paper (PDF)](output/pdf/duursma-extremal.pdf) · [LaTeX source](duursma-extremal.tex) · [Submission audit](audit/submission.md)
+[Hexagon 2612.00495v1](https://hexagonmath.org/abs/2612.00495v1) · [Read the paper (PDF)](output/pdf/duursma-extremal.pdf) · [LaTeX source](duursma-extremal.tex) · [Submission audit](audit/submission.md)
 
 **Theorem.** For every positive admissible length in each of the four classical Gleason rings, every zero of the extremal enumerator’s zeta polynomial has modulus $q^{-1/2}$. The proof applies to virtual enumerators, including those with negative coefficients. This is a research manuscript awaiting independent review.
 
