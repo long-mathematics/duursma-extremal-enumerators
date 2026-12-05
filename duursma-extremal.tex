@@ -13,7 +13,7 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries The circle zeros of extremal weight enumerators}\par
-\vspace{5pt}{\large Types III and IV, and every realizable classical case}\par
+\vspace{5pt}{\large Duursma's Riemann hypothesis for the four classical Gleason rings}\par
 \vspace{4pt}Research note \hspace{6pt}$\cdot$\hspace{6pt} December 4, 2026
 \end{center}
 \section{Results and conventions}
@@ -27,21 +27,21 @@ III & 3 & 3 & 4 & 12 \\
 IV & 4 & 2 & 2 & 6 \\\bottomrule
 \end{tabular}
 \end{center}
-A virtual enumerator is allowed to have negative coefficients. The zeta polynomial $P$ is determined by Duursma's identity
+A virtual enumerator is allowed to have negative coefficients. The zeta polynomial $P$, of degree at most $n-d$, is determined by Duursma's identity
 \begin{equation}
 [T^{n-d}]\frac{P(T)(xT+y(1-T))^n}{(1-T)(1-qT)}
 =\frac{W(x,y)-x^n}{q-1}.\label{def}
 \end{equation}
-Its degree is $2g=n+2-2d$, and $P(T)=q^gT^{2g}P(1/(qT))$ \cite{du01}. The Riemann hypothesis for $W$ asserts that all zeros of $P$ have modulus $q^{-1/2}$.
+Its degree is $2g=n+2-2d$, and $P(T)=q^gT^{2g}P(1/(qT))$ \cite{du01}. Duursma's Open Problem 4.2 \cite{problem} asks whether extremality implies the Riemann hypothesis. The Riemann hypothesis for $W$ asserts that all zeros of $P$ have modulus $q^{-1/2}$.
 \begin{theorem}\label{main}
-Every extremal virtual enumerator of Type III or IV satisfies the Riemann hypothesis.
+Every extremal virtual weight enumerator of Type I, II, III or IV satisfies Duursma's Riemann hypothesis. Thus every zero of its zeta polynomial has modulus $q^{-1/2}$, at every admissible positive length.
 \end{theorem}
 \begin{theorem}\label{finite}
 Every extremal enumerator of Types I--IV with nonnegative coefficients satisfies the Riemann hypothesis. In particular this holds for every extremal code in these rings. For every such enumerator the zeros are simple.
 \end{theorem}
-Theorem~\ref{main} follows by counting zeros of a transformed polynomial after adjoining each linear factor. Theorem~\ref{finite} is a computer-assisted result. Zhang's theorem reduces it to 777 pairs of a type and a length. The enclosed verifier constructs each polynomial over the rationals and counts strict sign changes with rigorous interval arithmetic. The two arguments have independent inputs.
-For binary Types I and II the unrestricted virtual conjecture remains unresolved here. We prove that every binary extremal zeta polynomial is free of real zeros, including beyond the range of realizable codes.
-\newpage
+The binary cases at lengths $8k$, $24k+8$ and $24k+16$ are proved in Section~\ref{sec:binary}. The proof transforms the critical circle to the real projective line. A beta integral becomes an integral between adjacent vertices of a square. Its two radial moments factor into Euler differential operators, and Rolle's theorem counts their real zeros. The Type III argument combines a circle-zero count with one endpoint sign. For Type IV the same count treats all three length classes uniformly. Duursma proved the length $6k$ result using ultraspherical polynomials \cite{du03} and Okuda proved the $6k-2$ class \cite{okuda}. Chinen and Imamura list $6k+2$ and Types I--III as open in their 2021 account \cite[p.~67]{chiimam}. Harada and Tagami had tested the three latter types numerically through degrees 212, 304 and 220, respectively \cite[Sec.~3.2]{harada}.
+
+The Riemann hypothesis in Theorem~\ref{main} is proved analytically. The simplicity assertion of Theorem~\ref{finite} is verified independently by certified computation over the 777 type-and-length pairs left by Zhang's bounds.
 \section{A zero count under multiplication by a linear factor}
 For a polynomial $f(z)=\sum_{j=0}^N f_jz^j$ of degree $N$ and an integer $m\ge0$, put
 \[
@@ -63,11 +63,152 @@ The factorial multiplier is symmetric in $j,N-j$, so $R$ is self-inversive as we
 On $(\alpha,\alpha+\pi)$ this is the derivative of $\sin^L(x-\alpha)h(x)$ divided by $\sin^{L-1}(x-\alpha)$. The differentiated function vanishes at both endpoints. If $h$ has $s$ distinct interior zeros, Rolle's theorem gives one new zero in each of the $s+1$ intervening intervals. An interior zero of multiplicity $v$ also contributes $v-1$ zeros there. A zero of multiplicity $v$ at $\alpha$ keeps multiplicity $v$ in the displayed expression, since its leading term acquires the nonzero factor $L+v$. The two endpoints represent the same point of $\U$. This counts at least $r+1$ zeros.
 \end{proof}
 Starting with $f=1$ gives an immediate consequence. If all the linear factors of $f$ have their zeros on $\U$, then all zeros of $\D_{m,N}f$ lie on $\U$. More generally one can start with a self-inversive factor of degree two and then insert $N-2$ unit-circle factors. The output has at most two zeros off the circle. This last conclusion allows a ternary factor whose own zeros have unequal absolute values.
-\newpage
+
+The all-circle preservation statement also follows from Grace--Szeg\H{o} convolution \cite[Cor.~4]{lamprecht}. Indeed the binomial symbol of $\D_{m,N}$ is
+\[
+ \sum_{j=0}^N \binom Nj (m+j)!(m+N-j)!\,z^j
+ =N!(m!)^2 z^{N/2} C_N^{m+1}\!\left(\frac{1+z}{2\sqrt z}\right).
+\]
+This identity follows by taking the coefficient of $t^N$ in $(1-t)^{-m-1}(1-zt)^{-m-1}$. The zeros of the Gegenbauer polynomial $C_N^{m+1}$ lie in $(-1,1)$, so the symbol has all its zeros on $\U$. The multiplicity count in Lemma~\ref{rolle} also applies when some input zeros lie off $\U$.
+
+\section{The coefficient transform from the defining identity}\label{sec:coeff}
+Write $M=q^{-1/2}\bigl(\begin{smallmatrix}1&q-1\\1&-1\end{smallmatrix}\bigr)$ and $J=\operatorname{diag}(1,\omega)$, with $\omega$ a primitive $b$th root of unity. The classical Gleason ring consists of invariants of $M,J$. In the table, $L$ is a differential symbol in $X,Y$, $A$ is a form in $x,y$, $s=\deg L$, and $e$ is an index shift. The first basic invariant is denoted by $\phi$.
+\[
+\begin{array}{c|l|l|cc|l}
+ &L(X,Y)&A(x,y)&s&e&\phi(x,y)\\\hline
+\mathrm I&XY(X^2-Y^2)&xy(x^2-y^2)&4&1&x^2+y^2\\
+\mathrm {II}&XY(X^4-Y^4)&xy(x^4-y^4)&6&1&x^8+14x^4y^4+y^8\\
+\mathrm {III}&Y(8X^3-Y^3)&y(x^3-y^3)&4&0&x^4+8xy^3\\
+\mathrm {IV}&Y(9X^2-Y^2)&y(x^2-y^2)&3&0&x^2+3y^2
+\end{array}
+\]
+Suppose $m=d+e-s\ge0$. Write $n=hk+\nu\deg\phi$ with $h$ the degree of the second basic invariant and $0\le\nu<h/\deg\phi$. Set $H=L(\partial_x,\partial_y)W$. Direct substitution in the table gives
+$L(M^{\mathsf T}\xi)=L(\xi)$, $A(Mv)=A(v)$, $L(J^{\mathsf T}\xi)=\omega L(\xi)$, and $A(Jv)=\omega A(v)$. The chain rule thus gives $H(Mv)=H(v)$ and $H(Jv)=\omega^{-1}H(v)$. The operator annihilates $x^n$ and lowers the $y$-degree by at most $s-e$, so $y^m\mid H$. Moreover the term at $y^m$ is nonzero, since it comes solely from the highest $Y$-power in $L$ acting on $A_dx^{n-d}y^d$ (in the binary cases $n>d$). The second coordinate of $MJ^j(x,y)$ is $(x-\omega^j y)/\sqrt q$. Covariance transfers the divisibility by $y^m$ to each $(x-\omega^j y)^m$. In the binary cases $x+y$ is among these factors and composition with $M$ also gives $x$. These are all the distinct factors of $A$, so $A^m\mid H$. Since $m\equiv-1\pmod b$, $H/A^m$ is invariant and its degree is $n-s-m\deg A=\nu\deg\phi<h$. Gleason's theorem now gives $H\propto A^m\phi^\nu$, with a nonzero scalar.
+
+In the four cases, respectively, write $E(T)=1,\ 1-2T+2T^2,\ 1+3T^2,\ 1+2T$. A direct calculation gives
+\[
+ L(T,1-T)=-T^e(1-T)(1-qT)E(T).
+\]
+Apply $L(\partial_x,\partial_y)$ to \eqref{def} and set $(x,y)=(1+w,w)$. Writing $Q(T)=E(T)P(T)=\sum_i q_iT^i$ gives
+\[
+ w^m\sum_i\binom{n-s}{m+i}q_i w^i
+ =[T^{n-d-e}]Q(T)(w+T)^{n-s}
+ \ \propto\ A(1+w,w)^m\phi(1+w,w)^\nu .
+\]
+Consequently, with $N=n-s-2m$, the transformed input for $Q$ is $[A(1+w,w)/w]^m\phi(1+w,w)^\nu$. The four values of $A(1+w,w)/w$ are $(1+w)(1+2w)$, $(1+w)(1+2w)(1+2w+2w^2)$, $1+3w+3w^2$, and $1+2w$. Since $n-s=2m+N$, the $i$th coefficient is recovered by dividing by $\binom{2m+N}{m+i}$. Up to a single scalar this is $\D_{m,N}$. The substitution $w=z/\sqrt q$ commutes with the multiplier. This derives the stated identities for every residue class directly from extremality and \eqref{def}.
+
+\section{The binary families}\label{sec:binary}
+
+Put $\eta=e^{i\pi/4}$, $z=\sqrt2\,T$, and define
+\begin{align*}
+ U(v)&=1+3v/\sqrt2+v^2,\qquad V(v)=1+\sqrt2 v+v^2,\\
+ B(v)&=(1+v/\sqrt2)^8+14(1+v/\sqrt2)^4(v/\sqrt2)^4+(v/\sqrt2)^8.
+\end{align*}
+Section~\ref{sec:coeff} gives the binary coefficient identities of \cite{du03,joy}, with the following inputs $F$ and outputs $R=\D_{m,N}F$, $N=\deg F$, up to nonzero scalars. For Type I, $n=8k+2\nu$, $0\le\nu\le3$, $m=2k-1$, they give
+\[
+ F=U^mV^\nu,\qquad R\propto P(z/\sqrt2).
+\]
+For Type II, $n=24k+8\nu$, $0\le\nu\le2$, $m=4k-1$, they give
+\[
+ F=U^mV^mB^\nu,\qquad R\propto (1-\sqrt2 z+z^2)P(z/\sqrt2).
+\]
+Here $k\ge1$. Each input is real and reciprocal. Since $V$ has both zeros on the unit circle, Lemma~\ref{rolle} reduces Type I to $\nu=0$. The following proof treats that case and all three Type II cases.
+
+\subsection{A real-rootedness lemma for Euler differentiation}
+
+Let $D(x)=1-\sqrt2 x+x^2$ and $E=x\,d/dx$. The order of decay of a rational function $f(x)=p(x)/D(x)^s$ at infinity is $d=2s-\deg p$ when $p\ne0$.
+\begin{lemma}\label{euler}
+Suppose $s\ge1$, $p$ is a real polynomial with only real zeros, and $d>0$. For each real $a$ with $0<a\le d$, the numerator of $(E+a)f$ has only real zeros.
+\end{lemma}
+\begin{proof}
+There is no cancellation at either pole of $f$, since $E$ raises its order there by one. Write $n=\deg p$ and let $r_0,r_+,r_-$ count its zeros at zero and on the two open half-lines, with multiplicity. When $a<d$, the function $|x|^a f(x)$ vanishes at both ends of each open half-line, using its limits at zero and infinity. Its critical points there are the zeros of $(E+a)f$. Rolle's theorem, including the zeros inherited at a multiple root, gives at least $r_++1$ and $r_-+1$ zeros on the respective half-lines. The zero at the origin keeps its multiplicity $r_0$ because its leading coefficient is multiplied by $a+r_0$. These $n+2$ real zeros exhaust the numerator degree, which is $n+2$ since $a<d$.
+
+For $a=d$, take $a$ increasing to $d$ from below. In the common denominator $D^{s+1}$, the numerator depends linearly on $a$ and converges coefficientwise to a nonzero polynomial, since the poles persist. If this limit had a nonreal zero, a small closed disk about it disjoint from the real axis, with no zeros on its boundary, would contain a zero for all sufficiently close $a$ by Rouch\'e's theorem. The strict case excludes this. A drop in numerator degree at $a=d$ therefore causes no difficulty.
+\end{proof}
+
+\subsection{The integral between two adjacent vertices of a square}
+
+For Type I take $\nu=0$, $b_0=0$, $N=2m$. For Type II take $b_0=m$ and $N=4m+8\nu$. In both cases write $L=2m+N$. The beta integral, followed by $v=zt/(1-t)$ for real $z>0$, gives
+\begin{equation}
+ \frac{R(z)}{(L+1)!}
+ =\int_0^1[t(1-t)]^m(1-t)^N F(zt/(1-t))\,dt
+ =z^{m+N+1}\int_0^\infty\frac{v^m F(v)}{(v+z)^{L+2}}\,dv .
+ \label{intbinary}
+\end{equation}
+Put $L_+(v)=1+\eta v$, $L_-(v)=1+\bar\eta v$, and $u=L_+(v)/L_-(v)$. Direct expansion gives
+\[
+ L_+^4-L_-^4=4i\sqrt2\,vU(v),\qquad
+ L_+L_-=V(v),\qquad L_+^8+14L_+^4L_-^4+L_-^8=16B(v).
+\]
+Thus $v^mF(v)$ is proportional to $L_-(v)^L H(u)$, where
+\[
+ H(u)=u^{b_0}(1-u^4)^m(1+14u^4+u^8)^\nu.
+\]
+The transformed endpoints are $1,i$. The transformed pole and its reciprocal coordinate are
+\[
+ w=\frac{1-\eta z}{1-\bar\eta z},\qquad
+ x=\frac\eta w=\frac{\eta-z}{1-\eta z}.
+\]
+The map $z\mapsto x$ takes $|z|=1$ bijectively to $\mathbb{RP}^1$. For example its inverse is $z=(\eta-x)/(1-\eta x)$, whose modulus is one precisely for real $x$, including infinity. Substitution into \eqref{intbinary} gives the rational identity
+\begin{equation}
+ R(z)\ \propto\ z^{m+N+1}(1-\eta z)^{-(L+2)}S(x),\qquad
+ S(x)=\int_1^i\frac{H(u)}{(1-\bar\eta x u)^{L+2}}\,du .\label{edge}
+\end{equation}
+Indeed $du/dv=(\eta-\bar\eta)/L_-^2$ and $(v+z)/L_-=(1-\bar\eta z)(u-w)/(\eta-\bar\eta)$. Since $\deg H\le L$, the differential in \eqref{edge} has zero residue at its only possible finite pole. Its primitive in $u$ is rational for $x\ne0$. Thus the contour can be changed with the endpoints fixed while avoiding the pole, and the identity extends rationally from positive $z$. We have $R(0)\ne0$. The exceptional values $z=\eta,\bar\eta$ lie on the circle. It therefore suffices to prove that $S$ has only real finite zeros.
+
+\subsection{The multiplier for the two radial integrals}
+
+For $|x|<1$, integrate from $1$ to $0$ and then from $0$ to $i$. The coefficient of $x^j$ in $S$ is, up to a nonzero constant independent of $j$,
+\[
+ \sin((b_0+j+1)\pi/4)\binom{L+1+j}{j}
+ \int_0^1 r^{b_0+j}(1-r^4)^m(1+14r^4+r^8)^\nu\,dr .
+\]
+Here the phase follows from $\bar\eta^j(i^{b_0+j+1}-1)$. Write $y=(j+b_0+1)/4$, $b_\ell=[v^\ell](1+14v+v^2)^\nu$, and $(y)_l=y(y+1)\cdots(y+l-1)$. Changing variables to $r^4$ gives the integral as $\tfrac{m!}{4}\sum_{\ell=0}^{2\nu} b_\ell/(y+\ell)_{m+1}$. Clearing its common denominator $(y)_{m+1+2\nu}$ leaves
+\[
+ M_\nu(y)=\sum_{\ell=0}^{2\nu} b_\ell (y)_\ell
+                    (y+m+1+\ell)_{2\nu-\ell}.
+\]
+All factors in the common denominator cancel distinct factors of the binomial numerator. Define
+\[
+ J=\{1,\ldots,L+1\}\setminus
+      \{b_0+1+4r:0\le r\le m+2\nu\}.
+\]
+For Type I the last removed integer is $4m+1=L+1$. For Type II it is $5m+8\nu+1\le L+1$. Since $E$ acts on $x^j$ by $j$, the coefficient identity becomes an identity of rational functions
+\begin{equation}
+ S(x)\ \propto\ M_\nu\big((E+b_0+1)/4\big)
+       \prod_{h\in J}(E+h)\,s(x),\qquad
+ s(x)=\begin{cases}1/D(x)&\text{in Type I},\\x/D(x)&\text{in Type II}.\end{cases} \label{multipliers}
+\end{equation}
+Indeed the Taylor coefficients of $1/D$ and $x/D$ are proportional to $\sin((j+1)\pi/4)$ and $\sin(j\pi/4)$, respectively. In Type II, $b_0+1=4k$, so the latter sine has the required phase up to sign.
+
+Apply the integer factors in increasing order. At infinity, the $x^{-h}$ coefficient of $1/D$ vanishes for $h\equiv1\pmod4$, and that of $x/D$ vanishes for $h\equiv0\pmod4$. This follows by replacing $x$ with $1/x$ in the Taylor series. Accordingly every removed index has zero Laurent coefficient from the start. An applied factor $E+h$ annihilates the term $x^{-h}$, and no Euler factor introduces any previously absent Laurent term. Just before index $h$ is applied, the decay order is therefore at least $h$. Lemma~\ref{euler} preserves real-rootedness at every step. After the last integer factor the decay order is at least $L+2$. This finishes Type I and Type II with $\nu=0$, since $M_0=1$.
+
+\subsection{The two remaining Type II residues}
+
+The additional derivatives in \eqref{multipliers} also satisfy Lemma~\ref{euler}. For $\nu=1$, setting $v=y+(m+2)/2$ gives
+\[
+ M_1(y)=16v^2-(3m^2+13m+14).
+\]
+For $\nu=2$, set $v=y+(m+4)/2$. Direct expansion gives
+\[
+ M_2(y)=256v^4-32(3m^2+21m+38)v^2
+               +3(m+2)(m+3)(m+4)(3m+11).
+\]
+The discriminant of this quadratic in $v^2$ equals
+$2048(6m^3+69m^2+261m+326)>0$. Its two roots are positive by their sum and product. Thus $M_\nu$ has $2\nu$ real zeros for each $\nu=1,2$. The rising-factorial formula gives $M_\nu(y)>0$ for $y\ge0$. The centered formulas are even in $v$, so every zero $y_*$ satisfies $-m-2\nu<y_*<0$.
+
+Each remaining Euler factor is proportional to $E+a$ with
+\[
+ 0<m+1<a=m+1-4y_*<5m+8\nu+1<L+2.
+\]
+Its shift is strictly below the current decay order, which therefore stays unchanged. Lemma~\ref{euler} proves real-rootedness after all these factors. Equation~\eqref{edge} puts every zero of $R$ on $|z|=1$. This settles $n=24k+8$ and $24k+16$ for every $k\ge1$.
+
+For completeness, at Type I lengths $2,4,6$ the scaled zeta polynomials are proportional to $1$, $1+z^2$, $1+z^4$, respectively. At Type II lengths $8,16$ they are proportional to $V(z)$ and $V(z)(z^8-z^4+1)$, respectively, by \eqref{def}. The last factor divides $z^{12}+1$. This completes the binary proof, including the initial lengths.
+
 \section{The ternary and quaternary families}
 Write $z=\sqrt q\,T$. In Type III let $n=12k+4\nu$, $m=3k-1$, $0\le\nu\le2$. For $k\ge1$, Duursma's coefficient identity \cite{du03,joy} gives, up to a nonzero scalar,
 \begin{align}
-(1+z^2)P(z/\sqrt3)&=\D_{m,N}F(z),\qquad N=2m+4\nu,\label{tern}\\
+(1+z^2)P(z/\sqrt3)&\propto\D_{m,N}F(z),\qquad N=2m+4\nu,\label{tern}\\
  F(z)&=(1+\sqrt3z+z^2)^m\big[(1+z^2)(1+4z/\sqrt3+z^2)\big]^\nu.\nonumber
 \end{align}
 Indeed the residual Gleason factor is $(1+T)^4+8(1+T)T^3=(1+T)(1+3T)(1+3T^2)$. For $\nu=0$ all input zeros are on $\U$, so Lemma~\ref{rolle} gives the assertion.
@@ -85,8 +226,19 @@ The negative part lies in $u>1/B>3/13$, hence in $1/4<t<3/4$. There $u(1-Au)\le 
 \[
  \left(\frac1{20}\right)^m\left(\frac{15}{512}-\frac7{312}\right)>0.
 \]
-For $n=12k-4$, Okuda's length reduction \cite{okuda} gives $P_{12k-4}(T)=(1-3T+3T^2)P_{12k}(T)$ in the normalization \eqref{def}. Indeed the normalized operator $\partial_x(\partial_x^3+\partial_y^3)$ acts on powers in \eqref{def} with symbol $T(T^3+(1-T)^3)$. The first $T$ accounts for the shift in $n-d$. The extra quadratic has both zeros on the required circle. This settles $\nu=2$, including length eight. Length four has constant zeta polynomial.
-\newpage
+For the remaining class use Okuda's reduction \cite[Sec.~6]{okuda}. Take $n=12k$, $d=3k+3$ and let
+\[
+ W^*=\frac{(n-4)!}{n!}(\partial_x^4+\partial_x\partial_y^3)W.
+\]
+The symbol $X^4+XY^3$ is fixed under $M^{\mathsf T}$ and $J^{\mathsf T}$ from Section~\ref{sec:coeff}, as direct substitution with $q=b=3$ shows. Thus $W^*$ lies in the Type III ring. Its leading term is $x^{n-4}$ since $d\ge6$. Its minimum weight is $d-3$, with nonzero coefficient proportional to $(n-d)d(d-1)(d-2)A_d$. This attains the extremal bound for $n-4$, so $W^*$ is the unique normalized extremal element there. Applying the same differential operator, with the same normalization, to \eqref{def} multiplies its integrand by
+\[
+ T^4+T(1-T)^3=T(1-3T+3T^2)
+\]
+and lowers the power of $xT+y(1-T)$ from $n$ to $n-4$. Since $(n-4)-(d-3)=n-d-1$, coefficient extraction absorbs the first $T$. Uniqueness in \eqref{def} now gives
+\[
+ P_{12k-4}(T)=(1-3T+3T^2)P_{12k}(T).
+\]
+The quadratic has conjugate roots of modulus $1/\sqrt3$. This covers the whole class, including length eight. At length four, $P$ is constant.
 In Type IV write $n=6k+2\nu$, $m=2k-1$, $0\le\nu\le2$. The corresponding identity for $k\ge1$ is
 \[
  (1+z)P(z/2)\ \propto\ \D_{m,m+2\nu}\big[(1+z)^m(1+z+z^2)^\nu\big].
@@ -115,18 +267,10 @@ For an independent computation of $P$ directly from \eqref{def}, write $P(T)/(1-
 To see this, differentiate \eqref{def} in $y$, cancel the factor $1-T$, and substitute $x=1+v,\ y=1$. Comparing the coefficient of $v^{n-d-i}$ gives \eqref{direct}. This uses only integer polynomial operations and rational division. The program normalizes $P(0)=1$ for the root count and verifies reciprocity coefficient by coefficient.
 
 For $\theta\in[0,\pi]$, the function $e^{-ig\theta}P(e^{i\theta}/\sqrt q)$ is real. A discrete Fourier transform with Arb interval arithmetic evaluates its Laurent expansion at dyadic angular mesh points. Only strict signs from intervals excluding zero count. In each case there are $g$ changes of sign, giving $g$ distinct open upper-semicircle zeros and their $g$ conjugates. They exhaust the degree and are simple. This implements the circle sign-counting argument also used in the suggested Weng repository \cite{weng}. Genus zero is checked directly.
-\newpage
-\section{What remains for binary virtual enumerators}
-Put $U(z)=1+3z/\sqrt2+z^2$ and $V(z)=1+\sqrt2 z+z^2$. For Type I with $n=8k+2\nu$, $k\ge1$, put $m=2k-1$. The input to $\D_{m,2m+2\nu}$ is $U^mV^\nu$, and the output is proportional to $P(z/\sqrt2)$ \cite{du03,joy}. The two zeros of $V$ lie on $\U$. It follows from Lemma~\ref{rolle} that a proof for $n=8k$ would settle every Type I length in the same block. The initial lengths $2,4,6$ are covered by Theorem~\ref{finite}.
+The companion program \texttt{verify\_binary.py} checks the two residual multipliers and the quartic discriminant identically in $m$. It also compares the full rational transform in \eqref{edge}--\eqref{multipliers} with a direct Gleason computation of $P$ in Type I at $8k$ and Type II at $24k,24k+8,24k+16$, for $1\le k\le6$. These 24 polynomial comparisons are exact over $\mathbb Q(i)$ in the coordinate $x/\eta$.
 
-For Type II with $n=24k+8\nu$, $k\ge1$, put $m=4k-1$ and
-\[
- B(z)=(1+t)^8+14(1+t)^4t^4+t^8,\qquad t=z/\sqrt2.
-\]
-Here the input is $U^m V^m B^\nu$ and the output is proportional to $(1-\sqrt2z+z^2)P(z/\sqrt2)$. Hence the same Type I assertion about $\D_{m,2m}(U^m)$ also implies the Type II class $24k$. At $\nu=1,2$, the additional factors $B^\nu$ require further control.
-
-\subsection*{Exclusion of real zeros in every binary length}
-Both transformed inputs have positive coefficients. It suffices by reciprocity to exclude $z=-y$ for $0\le y\le1$. In the beta integral use $a=1-t$, $b=yt$, $u=t(1-t)$ and $\delta=3/\sqrt2-2<1/8$. The homogenized factors are
+\section{The real points on the binary critical circle}
+In fact no binary zeta zero is real. To see this independently, recall the polynomials $U,V,B$ from Section~\ref{sec:binary}. Both transformed inputs have positive coefficients. Their transformed outputs have positive coefficients as well. It suffices by reciprocity to exclude $z=-y$ for $0\le y\le1$. In the beta integral use $a=1-t$, $b=yt$, $u=t(1-t)$ and $\delta=3/\sqrt2-2<1/8$. The homogenized factors are
 \begin{align*}
  U_h&=(a-b)^2-\delta ab,\qquad V_h=a^2-\sqrt2 ab+b^2,\\
  B_h&=(a-b/\sqrt2)^8+14(a-b/\sqrt2)^4(b/\sqrt2)^4+(b/\sqrt2)^8.
@@ -143,15 +287,16 @@ The last bound follows by expanding $a^8$ as $((a-b/\sqrt2)+b/\sqrt2)^8$ with bo
 \]
 For $m\ge3$, the positive integral on $J$ alone exceeds the entire negative contribution, since $|J|\,3^m>1$. The remaining small binary lengths are in the finite verification, which puts all their zeros in the open upper and lower semicircles. The Type II auxiliary quadratic is positive on the real axis. This proves the claimed exclusion.
 
-\newpage
-\subsection*{The remaining zero-location question}
-The two zeros of $U$ are $-\sqrt2$ and $-1/\sqrt2$. Their multiplicities grow with $m$, so the bound on the number of off-circle zeros used for Type III gives no uniform conclusion for this binary input. The remaining unrestricted conjecture is equivalent to checking the Type I class $8k$ and the two Type II classes $24k+8$ and $24k+16$ for all $k\ge1$. By the real-axis exclusion and the functional equation, any off-circle zero in these classes belongs to a quartet of distinct nonreal zeros.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small
+\bibitem{problem} I. Duursma, \href{https://doi.org/10.1090/dimacs/056/09}{A Riemann hypothesis analogue for self-dual codes}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 56 (2001), 115--124, Open Problem 4.2.
 \bibitem{du01} I. Duursma, \href{https://doi.org/10.1016/S0166-218X(00)00344-9}{From weight enumerators to zeta functions}, Discrete Appl. Math. 111 (2001), 55--73.
 \bibitem{du03} I. Duursma, \href{https://doi.org/10.1016/S0012-365X(02)00683-0}{Extremal weight enumerators and ultraspherical polynomials}, Discrete Math. 268 (2003), 103--127.
 \bibitem{joy} D. Joyner, \href{https://yetanothermathblog.com/wp-content/uploads/2016/07/polynomials-survey2c-springer.pdf}{Zeros of some self-reciprocal polynomials}, Theorem 2, for the coefficient formulas up to scalar in each length class.
-\bibitem{okuda} T. Okuda, \href{https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B20/pdf/B20_005.pdf}{Relation between zeta polynomials and differential operators on some invariant rings}, RIMS K\^oky\^uroku Bessatsu B20 (2010), concluding length reductions.
+\bibitem{okuda} T. Okuda, \href{https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B20/pdf/B20_005.pdf}{Relation between zeta polynomials and differential operators on some invariant rings}, RIMS K\^oky\^uroku Bessatsu B20 (2010), 57--69, Thm.~5.1 and Sec.~6.
+\bibitem{lamprecht} M. Lamprecht, \href{https://arxiv.org/abs/1405.3682}{Suffridge's convolution theorem for polynomials with zeros in the unit disk}, Thm.~1 and Cor.~4 (2014).
+\bibitem{harada} T. Harada and M. Tagami, \href{https://doi.org/10.1016/j.disc.2006.11.016}{A Riemann hypothesis analogue for invariant rings}, Discrete Math. 307 (2007), 2552--2568, Sec.~3.2.
+\bibitem{chiimam} K. Chinen and Y. Imamura, \href{https://www.rs.tus.ac.jp/sutjmath/_userdata/57-1/04-chinen-imamura.pdf}{On the Riemann hypothesis for self-dual weight enumerators of genera three and four}, SUT J. Math. 57 (2021), Sect.~4.
 \bibitem{zhang} S. Zhang, \href{https://doi.org/10.1016/S0166-218X(98)00131-0}{On the nonexistence of extremal self-dual codes}, Discrete Appl. Math. 91 (1999), 277--286.
 \bibitem{weng} C. D. Long, \href{https://github.com/long-mathematics/weng-higher-rank-zeta}{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}, research repository (2026).
 \end{thebibliography}
