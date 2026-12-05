@@ -7,17 +7,28 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\D}{\mathcal D}
 \newcommand{\U}{\mathbb T}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
-\pagestyle{plain}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\hypersetup{pdftitle={Duursma's Riemann hypothesis for extremal weight enumerators in the four classical Gleason rings},pdfauthor={Christopher D. Long}}
+\title{Duursma's Riemann hypothesis for extremal weight enumerators in the four classical Gleason rings}
+\author{Christopher D. Long\thanks{ORCID \href{https://orcid.org/0009-0002-7614-381X}{0009-0002-7614-381X}.}}
+\date{December 4, 2026}
 \begin{document}
-\begin{center}
-{\LARGE\bfseries The circle zeros of extremal weight enumerators}\par
-\vspace{5pt}{\large Duursma's Riemann hypothesis for the four classical Gleason rings}\par
-\vspace{4pt}Research note \hspace{6pt}$\cdot$\hspace{6pt} December 4, 2026
-\end{center}
-\section{Results and conventions}
-Let $W(x,y)=x^n+\sum_{w=d}^n A_w x^{n-w}y^w$ be the normalized extremal element of one of the four classical Gleason rings. Here $n>0$ and extremal means attaining the Mallows--Sloane bound for that ring. The parameters in the table give $d=b(\lfloor n/h\rfloor+1)$.
+\maketitle
+\begin{abstract}
+We prove that every zero of Duursma's zeta polynomial of an extremal virtual weight enumerator in any of the four classical Gleason rings has modulus $q^{-1/2}$. The proof covers every admissible length and allows negative weight coefficients. For the binary rings, a change of variable takes the critical circle to the real line and factors a beta integral into Euler differential operators. Explicit bounds on their shifts preserve real-rootedness. For the ternary ring, a circle-zero count leaves at most one reciprocal pair, which an integral estimate excludes. The same count treats the three quaternary length classes uniformly. We also certify that the zeta zeros are simple whenever the extremal weight enumerator has nonnegative coefficients.
+\end{abstract}
+\noindent\textit{2020 Mathematics Subject Classification.} 94B05, 11T71, 26C10.\\
+\textit{Keywords.} Extremal weight enumerators, self-dual codes, zeta polynomials, real-rootedness.
+
+\section{Introduction}
+A linear code and its dual have weight enumerators related by the MacWilliams transform. Duursma attached a zeta polynomial to a weight enumerator. His Open Problem~4.2 \cite[p.~119]{problem} reads ``Prove or disprove that all extremal weight enumerators have the RH property.'' We answer this question for the four classical Gleason rings, including their virtual elements at lengths where no code realizes the extremal enumerator.
+
+Write $W(x,y)=x^n+\sum_{w=d}^n A_w x^{n-w}y^w$, with $A_d\ne0$. The type fixes the alphabet size $q$, the weight divisor $b$, and the graded ring of homogeneous polynomials invariant under the normalized MacWilliams transform and $y\mapsto e^{2\pi i/b}y$ \cite{gleason,mms,sloane,harada}. The table gives the positive admissible lengths (multiples of the length step) and the period $h$ of the classical extremal bound \cite{mallows,du03,chiimam}. We follow Duursma \cite[Sec.~1.1]{du03} in calling a weight enumerator extremal when it attains the corresponding Mallows--Sloane bound. Section~\ref{sec:coeff} gives the unique normalized element at each length, with
+\[
+ d=b\bigl(\lfloor n/h\rfloor+1\bigr).
+\]
 \begin{center}
 \begin{tabular}{lrrrr}\toprule
 Type & Field size $q$ & Weight divisor $b$ & Length step & Period $h$\\\midrule
@@ -27,22 +38,25 @@ III & 3 & 3 & 4 & 12 \\
 IV & 4 & 2 & 2 & 6 \\\bottomrule
 \end{tabular}
 \end{center}
-A virtual enumerator is allowed to have negative coefficients. The zeta polynomial $P$, of degree at most $n-d$, is determined by Duursma's identity
+A virtual enumerator may have negative coefficients. A code is formally self-dual if it and its dual have the same weight enumerator. By the MacWilliams identity, a formally self-dual code with the weight divisibility in the table has its enumerator in the corresponding ring. It is covered whenever it attains the displayed bound. For Type I we use this ring bound throughout. Binary shadow bounds for self-dual codes give a different extremality convention \cite{rains}. Chinen's divisible formal weight enumerators include polynomials that change sign under the MacWilliams transform. His extremal examples with off-circle zeros belong to a different class \cite{chinen}.
+
+ The zeta polynomial $P$, of degree at most $n-d$, is determined by Duursma's identity
 \begin{equation}
 [T^{n-d}]\frac{P(T)(xT+y(1-T))^n}{(1-T)(1-qT)}
 =\frac{W(x,y)-x^n}{q-1}.\label{def}
 \end{equation}
-Its degree is $2g=n+2-2d$, and $P(T)=q^gT^{2g}P(1/(qT))$ \cite{du01}. Duursma's Open Problem 4.2 \cite{problem} asks whether extremality implies the Riemann hypothesis. The Riemann hypothesis for $W$ asserts that all zeros of $P$ have modulus $q^{-1/2}$.
+Its degree is $2g=n+2-2d$, and $P(T)=q^gT^{2g}P(1/(qT))$ \cite{du01}. The Riemann hypothesis for $W$ asserts that all zeros of $P$ have modulus $q^{-1/2}$.
 \begin{theorem}\label{main}
 Every extremal virtual weight enumerator of Type I, II, III or IV satisfies Duursma's Riemann hypothesis. Thus every zero of its zeta polynomial has modulus $q^{-1/2}$, at every admissible positive length.
 \end{theorem}
 \begin{theorem}\label{finite}
-Every extremal enumerator of Types I--IV with nonnegative coefficients satisfies the Riemann hypothesis. In particular this holds for every extremal code in these rings. For every such enumerator the zeros are simple.
+If the normalized extremal enumerator in one of the four classical rings has nonnegative coefficients, every zero of its zeta polynomial is simple.
 \end{theorem}
-The binary cases at lengths $8k$, $24k+8$ and $24k+16$ are proved in Section~\ref{sec:binary}. The proof transforms the critical circle to the real projective line. A beta integral becomes an integral between adjacent vertices of a square. Its two radial moments factor into Euler differential operators, and Rolle's theorem counts their real zeros. The Type III argument combines a circle-zero count with one endpoint sign. For Type IV the same count treats all three length classes uniformly. Duursma proved the length $6k$ result using ultraspherical polynomials \cite{du03} and Okuda proved the $6k-2$ class \cite{okuda}. Chinen and Imamura list $6k+2$ and Types I--III as open in their 2021 account \cite[p.~67]{chiimam}. Harada and Tagami had tested the three latter types numerically through degrees 212, 304 and 220, respectively \cite[Sec.~3.2]{harada}.
 
-The Riemann hypothesis in Theorem~\ref{main} is proved analytically. The simplicity assertion of Theorem~\ref{finite} is verified independently by certified computation over the 777 type-and-length pairs left by Zhang's bounds.
-\section{A zero count under multiplication by a linear factor}
+\paragraph{Previous work.} Duursma's coefficient formula covers all three Type IV length classes \cite[Thm.~6]{du03}. His explicit ultraspherical zero calculation in Section~5.2 takes $\nu=0$, hence $n=6k$, and his conclusion states the Type IV assertion in general. His separate account gives the length condition as $n=3m+3$ with $m$ odd \cite[Thm.~2]{results}. Nocon proves the $6k-2$ case in the same invariant ring and reports computations through length 500 for $6k+2$ \cite[Thm.~7.3, Cor.~7.3.1 and Sec.~7.1]{nocon}. Okuda also proves the $6k-2$ reduction \cite[Thm.~5.1]{okuda}. Joyner and Shaska state the all-length conclusion \cite[Sec.~5.2, Prop.~3]{joyshaska}. Chinen and Imamura list $6k+2$ as open \cite[p.~67]{chiimam}. The coefficient identity itself yields the full Type IV assertion by classical Grace--Szeg\H{o} convolution, as we show in Sections~\ref{sec:circle} and~\ref{sec:nonbinary}. For Types I, II and III, Harada and Tagami report numerical tests through degrees 212, 304 and 220, respectively \cite[Sec.~3.2]{harada}.
+
+\paragraph{Method.} We recover Duursma's coefficient transform from the defining identity. In the binary cases a Cayley substitution converts its beta integral into a rational function whose numerator has only real zeros. The two residual Type II classes give a quadratic and a quartic in the Euler shifts. For the ternary family the circle-zero count leaves at most two zeros off the circle. Positivity at one point excludes the remaining possibility. These arguments and the explicit initial polynomials prove Theorem~\ref{main} at all lengths. Theorem~\ref{finite} follows from a squarefreeness calculation over one finite field. A separate count by certified signs checks the same finite list.
+\section{A zero count under multiplication by a linear factor}\label{sec:circle}
 For a polynomial $f(z)=\sum_{j=0}^N f_jz^j$ of degree $N$ and an integer $m\ge0$, put
 \[
  \D_{m,N} f(z)=\sum_{j=0}^N(m+j)!\,(m+N-j)!\,f_jz^j .
@@ -72,7 +86,7 @@ The all-circle preservation statement also follows from Grace--Szeg\H{o} convolu
 This identity follows by taking the coefficient of $t^N$ in $(1-t)^{-m-1}(1-zt)^{-m-1}$. The zeros of the Gegenbauer polynomial $C_N^{m+1}$ lie in $(-1,1)$, so the symbol has all its zeros on $\U$. The multiplicity count in Lemma~\ref{rolle} also applies when some input zeros lie off $\U$.
 
 \section{The coefficient transform from the defining identity}\label{sec:coeff}
-Write $M=q^{-1/2}\bigl(\begin{smallmatrix}1&q-1\\1&-1\end{smallmatrix}\bigr)$ and $J=\operatorname{diag}(1,\omega)$, with $\omega$ a primitive $b$th root of unity. The classical Gleason ring consists of invariants of $M,J$. In the table, $L$ is a differential symbol in $X,Y$, $A$ is a form in $x,y$, $s=\deg L$, and $e$ is an index shift. The first basic invariant is denoted by $\phi$.
+Write $M=q^{-1/2}\bigl(\begin{smallmatrix}1&q-1\\1&-1\end{smallmatrix}\bigr)$ and $J=\operatorname{diag}(1,\omega)$, with $\omega$ a primitive $b$th root of unity. The classical Gleason ring consists of invariants of $M,J$. We derive the coefficient transform in Duursma's Theorem~6 \cite{du03} directly from \eqref{def}. In the table, $L$ is a differential symbol in $X,Y$, $A$ is a form in $x,y$, $s=\deg L$, and $e$ is an index shift. The first basic invariant is denoted by $\phi$.
 \[
 \begin{array}{c|l|l|cc|l}
  &L(X,Y)&A(x,y)&s&e&\phi(x,y)\\\hline
@@ -82,6 +96,18 @@ Write $M=q^{-1/2}\bigl(\begin{smallmatrix}1&q-1\\1&-1\end{smallmatrix}\bigr)$ an
 \mathrm {IV}&Y(9X^2-Y^2)&y(x^2-y^2)&3&0&x^2+3y^2
 \end{array}
 \]
+For completeness, the normalized extremal element exists at every admissible degree. Put $Y=y^b$ and specialize $x=1$. In type order the two generators are $G(Y)$ and $Y(1-Y)^\ell$, where
+\[
+ (G,\ell)=(1+Y,2),\quad (1+14Y+Y^2,4),\quad
+ (1+8Y,3),\quad (1+3Y,2).
+\]
+Let $r=h/\deg\phi$, $e_0=n/\deg\phi=rk+\nu$, $0\le\nu<r$, and $t=Y(1-Y)^\ell/G(Y)^r$. The degree-$n$ elements have the form $G(Y)^{e_0}H(t)$ with $\deg H\le k$. As $t=Y+O(Y^2)$, making this product $1+O(Y^{k+1})$ uniquely specifies $H$ by truncating $G(Y(t))^{-e_0}$ at order $k$. Lagrange inversion gives the next weight coefficient of the product as
+\[
+ A_{b(k+1)}=\frac{e_0}{k+1}[Y^k]\,
+ G'(Y)G(Y)^{r-\nu-1}(1-Y)^{-\ell(k+1)}>0 .
+\]
+Indeed $G'$ has positive constant term and the last factor has positive coefficients. This proves uniqueness, the claimed value of $d$, and the nonvanishing used below.
+
 Suppose $m=d+e-s\ge0$. Write $n=hk+\nu\deg\phi$ with $h$ the degree of the second basic invariant and $0\le\nu<h/\deg\phi$. Set $H=L(\partial_x,\partial_y)W$. Direct substitution in the table gives
 $L(M^{\mathsf T}\xi)=L(\xi)$, $A(Mv)=A(v)$, $L(J^{\mathsf T}\xi)=\omega L(\xi)$, and $A(Jv)=\omega A(v)$. The chain rule thus gives $H(Mv)=H(v)$ and $H(Jv)=\omega^{-1}H(v)$. The operator annihilates $x^n$ and lowers the $y$-degree by at most $s-e$, so $y^m\mid H$. Moreover the term at $y^m$ is nonzero, since it comes solely from the highest $Y$-power in $L$ acting on $A_dx^{n-d}y^d$ (in the binary cases $n>d$). The second coordinate of $MJ^j(x,y)$ is $(x-\omega^j y)/\sqrt q$. Covariance transfers the divisibility by $y^m$ to each $(x-\omega^j y)^m$. In the binary cases $x+y$ is among these factors and composition with $M$ also gives $x$. These are all the distinct factors of $A$, so $A^m\mid H$. Since $m\equiv-1\pmod b$, $H/A^m$ is invariant and its degree is $n-s-m\deg A=\nu\deg\phi<h$. Gleason's theorem now gives $H\propto A^m\phi^\nu$, with a nonzero scalar.
 
@@ -95,7 +121,7 @@ Apply $L(\partial_x,\partial_y)$ to \eqref{def} and set $(x,y)=(1+w,w)$. Writing
  =[T^{n-d-e}]Q(T)(w+T)^{n-s}
  \ \propto\ A(1+w,w)^m\phi(1+w,w)^\nu .
 \]
-Consequently, with $N=n-s-2m$, the transformed input for $Q$ is $[A(1+w,w)/w]^m\phi(1+w,w)^\nu$. The four values of $A(1+w,w)/w$ are $(1+w)(1+2w)$, $(1+w)(1+2w)(1+2w+2w^2)$, $1+3w+3w^2$, and $1+2w$. Since $n-s=2m+N$, the $i$th coefficient is recovered by dividing by $\binom{2m+N}{m+i}$. Up to a single scalar this is $\D_{m,N}$. The substitution $w=z/\sqrt q$ commutes with the multiplier. This derives the stated identities for every residue class directly from extremality and \eqref{def}.
+In each row $\deg E=s-2-2e$, hence $\deg Q=n+2-2d+\deg E=n-s-2m=:N$. Consequently, the transformed input for $Q$ is $[A(1+w,w)/w]^m\phi(1+w,w)^\nu$. The four values of $A(1+w,w)/w$ are $(1+w)(1+2w)$, $(1+w)(1+2w)(1+2w+2w^2)$, $1+3w+3w^2$, and $1+2w$. Since $n-s=2m+N$, the $i$th coefficient is recovered by dividing by $\binom{2m+N}{m+i}$. Up to a single scalar this is $\D_{m,N}$. The substitution $w=z/\sqrt q$ commutes with the multiplier. This derives the stated identities for every residue class directly from extremality and \eqref{def}.
 
 \section{The binary families}\label{sec:binary}
 
@@ -104,7 +130,7 @@ Put $\eta=e^{i\pi/4}$, $z=\sqrt2\,T$, and define
  U(v)&=1+3v/\sqrt2+v^2,\qquad V(v)=1+\sqrt2 v+v^2,\\
  B(v)&=(1+v/\sqrt2)^8+14(1+v/\sqrt2)^4(v/\sqrt2)^4+(v/\sqrt2)^8.
 \end{align*}
-Section~\ref{sec:coeff} gives the binary coefficient identities of \cite{du03,joy}, with the following inputs $F$ and outputs $R=\D_{m,N}F$, $N=\deg F$, up to nonzero scalars. For Type I, $n=8k+2\nu$, $0\le\nu\le3$, $m=2k-1$, they give
+Section~\ref{sec:coeff} gives the binary coefficient identities of \cite[Thm.~6]{du03} with the following inputs $F$ and outputs $R=\D_{m,N}F$, $N=\deg F$, up to nonzero scalars. For Type I, $n=8k+2\nu$, $0\le\nu\le3$, $m=2k-1$, they give
 \[
  F=U^mV^\nu,\qquad R\propto P(z/\sqrt2).
 \]
@@ -239,8 +265,8 @@ If the leading Laurent term is $c x^{-d_*}$, applying $E+a$ gives leading term $
 
 For completeness, at Type I lengths $2,4,6$ the scaled zeta polynomials are proportional to $1$, $1+z^2$, $1+z^4$, respectively. At Type II lengths $8,16$ they are proportional to $V(z)$ and $V(z)(z^8-z^4+1)$, respectively, by \eqref{def}. The last factor divides $z^{12}+1$. This completes the binary proof, including the initial lengths.
 
-\section{The ternary and quaternary families}
-Write $z=\sqrt q\,T$. In Type III let $n=12k+4\nu$, $m=3k-1$, $0\le\nu\le2$. For $k\ge1$, Duursma's coefficient identity \cite{du03,joy} gives, up to a nonzero scalar,
+\section{The ternary and quaternary families}\label{sec:nonbinary}
+\paragraph{Type III.} Write $z=\sqrt q\,T$. In Type III let $n=12k+4\nu$, $m=3k-1$, $0\le\nu\le2$. For $k\ge1$, the coefficient identity of Section~\ref{sec:coeff} gives, up to a nonzero scalar,
 \begin{align}
 (1+z^2)P(z/\sqrt3)&\propto\D_{m,N}F(z),\qquad N=2m+4\nu,\label{tern}\\
  F(z)&=(1+\sqrt3z+z^2)^m\big[(1+z^2)(1+4z/\sqrt3+z^2)\big]^\nu.\nonumber
@@ -273,14 +299,14 @@ and lowers the power of $xT+y(1-T)$ from $n$ to $n-4$. Since $(n-4)-(d-3)=n-d-1$
  P_{12k-4}(T)=(1-3T+3T^2)P_{12k}(T).
 \]
 The quadratic has conjugate roots of modulus $1/\sqrt3$. This covers the whole class, including length eight. At length four, $P$ is constant.
-In Type IV write $n=6k+2\nu$, $m=2k-1$, $0\le\nu\le2$. The corresponding identity for $k\ge1$ is
+\paragraph{Type IV.} Write $n=6k+2\nu$, $m=2k-1$, $0\le\nu\le2$. The corresponding identity for $k\ge1$ is
 \[
  (1+z)P(z/2)\ \propto\ \D_{m,m+2\nu}\big[(1+z)^m(1+z+z^2)^\nu\big].
 \]
-Each input factor has unit-circle zeros. Lemma~\ref{rolle} proves the assertion for every $\nu$. At lengths two and four the zeta polynomials are proportional to $1$ and $1-2T+4T^2$, respectively. This proves Theorem~\ref{main}.
+Both $1+z$ and $1+z+z^2$ have all roots on the unit circle. Thus the Grace--Szeg\H{o} consequence in Section~\ref{sec:circle}, or Lemma~\ref{rolle} directly, proves the assertion for $\nu=0,1,2$. This gives the all-length deduction from Duursma's coefficient identity. At lengths two and four the zeta polynomials are proportional to $1$ and $1-2T+4T^2$, respectively. This proves Theorem~\ref{main}.
 
-\section{An exhaustive proof for nonnegative enumerators}
-Zhang \cite{zhang} proved that the extremal weight enumerator has a negative coefficient at and beyond the cutoff in each residue class. For $n=hi+s\nu$ with period $h$ and length step $s$ as on page 1, the table gives the first excluded $i$ in order of increasing $\nu$. Each remaining positive length determines a unique extremal polynomial in its ring.
+\section{Simplicity for nonnegative extremal enumerators}\label{sec:simple}
+Zhang \cite{zhang} proved negativity of a weight coefficient at and beyond each of the following cutoffs. The 777 pairs below them include every candidate for nonnegativity. Some already have negative coefficients. For example, in Type III at length 72 one has $A_{72}=-115728$. For $n=hi+s\nu$ with period $h$ and length step $s$ as in the introduction, the table gives the first excluded $i$ in order of increasing $\nu$. Each remaining positive length determines a unique extremal polynomial in its ring.
 \begin{center}
 \begin{tabular}{lrrrr}\toprule
 Type & First excluded indices & Pairs checked & Largest $n$ & Zeros counted\\\midrule
@@ -291,49 +317,44 @@ IV & $17,20,22$ & 58 & 130 & 1126\\\midrule
 All & & 777 & & 654930\\\bottomrule
 \end{tabular}
 \end{center}
-The program \texttt{verify.py} builds $W(1,y)$ by triangular elimination in the Gleason basis. With $Y=y^b$, the first and second generators at $x=1$ are $(1+Y,Y(1-Y)^2)$, $(1+14Y+Y^2,Y(1-Y)^4)$, $(1+8Y,Y(1-Y)^3)$, and $(1+3Y,Y(1-Y)^2)$ in type order. Their original degree ratios are $4,3,3,3$. The $j$th basis element begins with $Y^j$ of coefficient one, so successive subtraction eliminates all weights below $d$.
+The programs build $W(1,y)$ over the integers or a prime field by triangular elimination in the Gleason basis of Section~\ref{sec:coeff}. The $j$th basis element begins with $Y^j$ of coefficient one, so successive subtraction eliminates all weights below $d$.
 
 For an independent computation of $P$ directly from \eqref{def}, write $P(T)/(1-qT)=\sum_i u_iT^i$. Then
 \begin{equation}
  u_i=\frac{[v^{n-d-i}]W_y(1+v,1)}
  {(q-1)n\binom{n-1}{d+i-1}},\qquad 0\le i\le 2g.\label{direct}
 \end{equation}
-To see this, differentiate \eqref{def} in $y$, cancel the factor $1-T$, and substitute $x=1+v,\ y=1$. Comparing the coefficient of $v^{n-d-i}$ gives \eqref{direct}. This uses only integer polynomial operations and rational division. The program normalizes $P(0)=1$ for the root count and verifies reciprocity coefficient by coefficient.
+To see this, differentiate \eqref{def} in $y$, cancel the factor $1-T$, and substitute $x=1+v,\ y=1$. Comparing the coefficient of $v^{n-d-i}$ gives \eqref{direct}. For the squarefreeness certificate, multiply $P$ by $(q-1)n!$. The multiplier clears the denominator in \eqref{direct} by replacing binomial division with multiplication by $(d+i-1)!(n-d-i)!$. The resulting polynomial has integral coefficients. The program \texttt{verify\_simple.py} carries out these operations modulo the prime $p=2^{31}-1>3928$. At each of the 777 pairs it finds degree $2g$ and greatest common divisor one with the derivative. A repeated characteristic-zero factor would force a zero resultant modulo $p$ at positive degree. Constants are checked directly. This proves Theorem~\ref{finite}.
 
-For $\theta\in[0,\pi]$, the function $e^{-ig\theta}P(e^{i\theta}/\sqrt q)$ is real. A discrete Fourier transform with Arb interval arithmetic evaluates its Laurent expansion at dyadic angular mesh points. Only strict signs from intervals excluding zero count. In each case there are $g$ changes of sign, giving $g$ distinct open upper-semicircle zeros and their $g$ conjugates. They exhaust the degree and are simple. This implements the circle sign-counting argument also used in the suggested Weng repository \cite{weng}. Genus zero is checked directly.
+For an independent check, \texttt{verify.py} computes $P$ over the rationals, scales it to $P(0)=1$, and verifies reciprocity coefficient by coefficient.
+
+For $\theta\in[0,\pi]$, the function $e^{-ig\theta}P(e^{i\theta}/\sqrt q)$ is real. A discrete Fourier transform with Arb interval arithmetic \cite{arb} evaluates its Laurent expansion at dyadic angular mesh points. Only strict signs from intervals excluding zero count. In each case there are $g$ changes of sign, giving $g$ distinct open upper-semicircle zeros and their $g$ conjugates. They exhaust the degree and are simple. For $g=0$ the program checks that $P$ is constant. A related sign count on the critical circle for higher-rank curve zeta functions appears in \cite{weng}.
 The companion program \texttt{verify\_binary.py} checks the two residual multipliers and the quartic discriminant identically in $m$. It also compares the full rational transform in \eqref{edge}--\eqref{multipliers} with a direct Gleason computation of $P$ in Type I at $8k$ and Type II at $24k,24k+8,24k+16$, for $1\le k\le6$. These 24 polynomial comparisons are exact over $\mathbb Q(i)$ in the coordinate $x/\eta$.
 
 A separate check in \texttt{audit\_binary.py} constructs $P$ by matching the coefficient of $x^{n-d-i}y^{d+i}$ directly in \eqref{def}. It then writes $P(T)=T^g H(2T+1/T)$ using reciprocity. A rational Sturm count places all $g$ zeros of $H$ in $(-r,r)$ with $r=2828427/10^6<2\sqrt2$. Each gives two distinct critical-circle zeros of $P$ by solving $2T^2-xT+1=0$. This certifies 614 zeros at all 35 even Type I lengths through 70 and 1788 zeros at all 26 Type II lengths through 208, independently of the integral and the Euler operators.
 
-\section{The real points on the binary critical circle}
-In fact no binary zeta zero is real. To see this independently, recall the polynomials $U,V,B$ from Section~\ref{sec:binary}. Both transformed inputs have positive coefficients. Their transformed outputs have positive coefficients as well. It suffices by reciprocity to exclude $z=-y$ for $0\le y\le1$. In the beta integral use $a=1-t$, $b=yt$, $u=t(1-t)$ and $\delta=3/\sqrt2-2<1/8$. The homogenized factors are
-\begin{align*}
- U_h&=(a-b)^2-\delta ab,\qquad V_h=a^2-\sqrt2 ab+b^2,\\
- B_h&=(a-b/\sqrt2)^8+14(a-b/\sqrt2)^4(b/\sqrt2)^4+(b/\sqrt2)^8.
-\end{align*}
-The integrand is $(uU_h)^m V_h^\nu$ in Type I and $(uU_h)^m V_h^m B_h^\nu$ in Type II. Each is positive on a neighborhood of $t=0$ in the open interval. Only $U_h$ can change its sign.
-
-Where $U_h<0$, one has $1/\sqrt2<b/a<\sqrt2$, hence $a<\sqrt2 t$ and $a<3/5$. It follows that
-\[
- u|U_h|\le\delta u^2<1/128,\qquad V_h\le a^2<9/25,\qquad B_h\le a^8<(3/5)^8.
-\]
-The last bound follows by expanding $a^8$ as $((a-b/\sqrt2)+b/\sqrt2)^8$ with both terms nonnegative. On $J=[1/10,1/5]$ one has $a-b\ge3/5$, $u\ge9/100$, $ab\le4/25$, and $a\ge4/5$. Consequently
-\[
- uU_h\ge(9/100)(17/50)>3/128,\qquad V_h\ge 10/25>9/25,\qquad B_h\ge(3/5)^8 .
-\]
-For $m\ge3$, the positive integral on $J$ alone exceeds the entire negative contribution, since $|J|\,3^m>1$. The remaining small binary lengths are in the finite verification, which puts all their zeros in the open upper and lower semicircles. The Type II auxiliary quadratic is positive on the real axis. This proves the claimed exclusion.
-
+\paragraph{Reproducibility and provenance.}
+The source archive includes the four Python programs above. They use \texttt{python-flint} version 0.9.0. The manuscript, code, and revision history are available in the \href{https://github.com/long-mathematics/duursma-extremal-enumerators}{public research repository}. Under Christopher D. Long's direction, OpenAI ChatGPT and Codex developed the arguments, wrote the manuscript and programs, and audited the proofs. Anthropic Claude supplied additional mathematical and bibliographic review. At submission, no part of the contribution has been checked and understood by a human.
 
 \begin{thebibliography}{99}\small
-\bibitem{problem} I. Duursma, \href{https://doi.org/10.1090/dimacs/056/09}{A Riemann hypothesis analogue for self-dual codes}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 56 (2001), 115--124, Open Problem 4.2.
+\bibitem{chinen} K. Chinen, \href{https://doi.org/10.1016/j.disc.2019.111601}{Divisible formal weight enumerators and extremal polynomials not satisfying the Riemann hypothesis}, Discrete Math. 342 (2019), article 111601.
+\bibitem{chiimam} K. Chinen and Y. Imamura, \href{https://doi.org/10.55937/sut/1622825731}{On the Riemann hypothesis for self-dual weight enumerators of genera three and four}, SUT J. Math. 57 (2021), 55--75.
+\bibitem{problem} I. Duursma, \href{https://doi.org/10.1090/dimacs/056/09}{A Riemann hypothesis analogue for self-dual codes}, in \emph{Codes and Association Schemes}, A. Barg and S. Litsyn (eds.), DIMACS Ser. Discrete Math. Theoret. Comput. Sci. 56, Amer. Math. Soc., 2001, 115--124.
 \bibitem{du01} I. Duursma, \href{https://doi.org/10.1016/S0166-218X(00)00344-9}{From weight enumerators to zeta functions}, Discrete Appl. Math. 111 (2001), 55--73.
 \bibitem{du03} I. Duursma, \href{https://doi.org/10.1016/S0012-365X(02)00683-0}{Extremal weight enumerators and ultraspherical polynomials}, Discrete Math. 268 (2003), 103--127.
-\bibitem{joy} D. Joyner, \href{https://yetanothermathblog.com/wp-content/uploads/2016/07/polynomials-survey2c-springer.pdf}{Zeros of some self-reciprocal polynomials}, Theorem 2, for the coefficient formulas up to scalar in each length class.
-\bibitem{okuda} T. Okuda, \href{https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B20/pdf/B20_005.pdf}{Relation between zeta polynomials and differential operators on some invariant rings}, RIMS K\^oky\^uroku Bessatsu B20 (2010), 57--69, Thm.~5.1 and Sec.~6.
-\bibitem{lamprecht} M. Lamprecht, \href{https://arxiv.org/abs/1405.3682}{Suffridge's convolution theorem for polynomials with zeros in the unit disk}, Thm.~1 and Cor.~4 (2014).
-\bibitem{harada} T. Harada and M. Tagami, \href{https://doi.org/10.1016/j.disc.2006.11.016}{A Riemann hypothesis analogue for invariant rings}, Discrete Math. 307 (2007), 2552--2568, Sec.~3.2.
-\bibitem{chiimam} K. Chinen and Y. Imamura, \href{https://www.rs.tus.ac.jp/sutjmath/_userdata/57-1/04-chinen-imamura.pdf}{On the Riemann hypothesis for self-dual weight enumerators of genera three and four}, SUT J. Math. 57 (2021), Sect.~4.
+\bibitem{results} I. M. Duursma, \href{https://arxiv.org/abs/math/0302172}{Results on zeta functions for codes}, arXiv:math/0302172 (2003), Thm.~2.
+\bibitem{gleason} A. M. Gleason, \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1970.3/ICM1970.3.ocr.pdf}{Weight polynomials of self-dual codes and the MacWilliams identities}, in \emph{Actes du Congr\'es International des Math\'ematiciens} (Nice, 1970), tome 3, Gauthier-Villars, Paris, 1971, 211--215.
+\bibitem{harada} T. Harada and M. Tagami, \href{https://doi.org/10.1016/j.disc.2006.11.016}{A Riemann hypothesis analogue for invariant rings}, Discrete Math. 307 (2007), 2552--2568.
+\bibitem{arb} F. Johansson, \href{https://doi.org/10.1109/TC.2017.2690633}{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. 66 (2017), 1281--1292.
+\bibitem{joyshaska} D. Joyner and T. Shaska, \href{https://doi.org/10.1090/conm/703/14138}{Self-inversive polynomials, curves, and codes}, in \emph{Higher Genus Curves in Mathematical Physics and Arithmetic Geometry}, Contemp. Math. 703, Amer. Math. Soc., 2018, 189--208.
+\bibitem{lamprecht} M. Lamprecht, \href{https://doi.org/10.1007/s40315-015-0151-x}{Suffridge's convolution theorem for polynomials with zeros in the unit disk}, Comput. Methods Funct. Theory 16 (2016), 433--455. See also \href{https://arxiv.org/abs/1405.3682}{arXiv:1405.3682}, Cor.~4.
+\bibitem{weng} C. D. Long, \href{https://hexagonmath.org/2612.00486v1}{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}, Hexagon preprint 2612.00486v1 (2026).
+\bibitem{mms} F. J. MacWilliams, C. L. Mallows and N. J. A. Sloane, \href{https://doi.org/10.1109/TIT.1972.1054898}{Generalizations of Gleason's theorem on weight enumerators of self-dual codes}, IEEE Trans. Inform. Theory 18 (1972), 794--805.
+\bibitem{mallows} C. L. Mallows and N. J. A. Sloane, \href{https://doi.org/10.1016/S0019-9958(73)90273-8}{An upper bound for self-dual codes}, Information and Control 22 (1973), 188--200.
+\bibitem{nocon} E. G. Nocon, \href{https://doi.org/10.2206/kyushujm.63.209}{Zeta polynomials of Type IV codes over rings of order four}, Kyushu J. Math. 63 (2009), 209--237.
+\bibitem{okuda} T. Okuda, \href{https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B20/pdf/B20_005.pdf}{Relation between zeta polynomials and differential operators on some invariant rings}, RIMS K\^oky\^uroku Bessatsu B20 (2010), 57--69.
+\bibitem{rains} E. M. Rains, \href{https://doi.org/10.1109/18.651000}{Shadow bounds for self-dual codes}, IEEE Trans. Inform. Theory 44 (1998), 134--139.
+\bibitem{sloane} N. J. A. Sloane, \href{https://arxiv.org/abs/math/0612535}{Gleason's theorem on self-dual codes and its generalizations}, arXiv:math/0612535 (2006), Thm.~3.
 \bibitem{zhang} S. Zhang, \href{https://doi.org/10.1016/S0166-218X(98)00131-0}{On the nonexistence of extremal self-dual codes}, Discrete Appl. Math. 91 (1999), 277--286.
-\bibitem{weng} C. D. Long, \href{https://github.com/long-mathematics/weng-higher-rank-zeta}{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}, research repository (2026).
 \end{thebibliography}
 \end{document}
