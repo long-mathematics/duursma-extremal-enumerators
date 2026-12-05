@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathbb T}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\pagestyle{plain}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The circle zeros of extremal weight enumerators}\par
+\vspace{5pt}{\large Types III and IV, and every realizable classical case}\par
+\vspace{4pt}Research note \hspace{6pt}$\cdot$\hspace{6pt} December 4, 2026
+\end{center}
+\section{Results and conventions}
+Let $W(x,y)=x^n+\sum_{w=d}^n A_w x^{n-w}y^w$ be the normalized extremal element of one of the four classical Gleason rings. Here $n>0$ and extremal means attaining the Mallows--Sloane bound for that ring. The parameters in the table give $d=b(\lfloor n/h\rfloor+1)$.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Type & Field size $q$ & Weight divisor $b$ & Length step & Period $h$\\\midrule
+I & 2 & 2 & 2 & 8 \\
+II & 2 & 4 & 8 & 24 \\
+III & 3 & 3 & 4 & 12 \\
+IV & 4 & 2 & 2 & 6 \\\bottomrule
+\end{tabular}
+\end{center}
+A virtual enumerator is allowed to have negative coefficients. The zeta polynomial $P$ is determined by Duursma's identity
+\begin{equation}
+[T^{n-d}]\frac{P(T)(xT+y(1-T))^n}{(1-T)(1-qT)}
+=\frac{W(x,y)-x^n}{q-1}.\label{def}
+\end{equation}
+Its degree is $2g=n+2-2d$, and $P(T)=q^gT^{2g}P(1/(qT))$ \cite{du01}. The Riemann hypothesis for $W$ asserts that all zeros of $P$ have modulus $q^{-1/2}$.
+\begin{theorem}\label{main}
+Every extremal virtual enumerator of Type III or IV satisfies the Riemann hypothesis.
+\end{theorem}
+\begin{theorem}\label{finite}
+Every extremal enumerator of Types I--IV with nonnegative coefficients satisfies the Riemann hypothesis. In particular this holds for every extremal code in these rings. For every such enumerator the zeros are simple.
+\end{theorem}
+Theorem~\ref{main} follows by counting zeros of a transformed polynomial after adjoining each linear factor. Theorem~\ref{finite} is a computer-assisted result. Zhang's theorem reduces it to 777 pairs of a type and a length. The enclosed verifier constructs each polynomial over the rationals and counts strict sign changes with rigorous interval arithmetic. The two arguments have independent inputs.
+For binary Types I and II the unrestricted virtual conjecture remains unresolved here. We prove that every binary extremal zeta polynomial is free of real zeros, including beyond the range of realizable codes.
+\newpage
+\section{A zero count under multiplication by a linear factor}
+For a polynomial $f(z)=\sum_{j=0}^N f_jz^j$ of degree $N$ and an integer $m\ge0$, put
+\[
+ \D_{m,N} f(z)=\sum_{j=0}^N(m+j)!\,(m+N-j)!\,f_jz^j .
+\]
+Up to an overall scalar, this divides the $j$th coefficient by $\binom{2m+N}{m+j}$. In particular, the operator commutes with scaling the variable. Write $\U=\{z:|z|=1\}$. A polynomial is self-inversive if $R(z)=\lambda z^N\overline{R(1/\bar z)}$ for some $|\lambda|=1$.
+\begin{lemma}\label{rolle}
+Suppose $f$ is self-inversive and has nonzero constant term. If $\D_{m,N}f$ has $r$ zeros on $\U$, counted with multiplicity, then $\D_{m,N+1}[(1+cz)f]$ has at least $r+1$ zeros on $\U$ for every $|c|=1$.
+\end{lemma}
+\begin{proof}
+Set $R=\D_{m,N}f$ and $E=z\,d/dz$. Direct comparison of coefficients gives
+\[
+ \D_{m,N+1}[(1+cz)f]=(m+N+1-E)R+cz(m+1+E)R.
+\]
+The factorial multiplier is symmetric in $j,N-j$, so $R$ is self-inversive as well. Set $z=e^{2ix}$, $c=e^{-2i\alpha}$ and $R(e^{2ix})=\kappa e^{iNx}h(x)$, where the constant phase $\kappa$ makes $h$ real. After removing its phase, the new polynomial equals
+\[
+ L\cos(x-\alpha)h(x)+\sin(x-\alpha)h'(x),\qquad L=2m+N+2.
+\]
+On $(\alpha,\alpha+\pi)$ this is the derivative of $\sin^L(x-\alpha)h(x)$ divided by $\sin^{L-1}(x-\alpha)$. The differentiated function vanishes at both endpoints. If $h$ has $s$ distinct interior zeros, Rolle's theorem gives one new zero in each of the $s+1$ intervening intervals. An interior zero of multiplicity $v$ also contributes $v-1$ zeros there. A zero of multiplicity $v$ at $\alpha$ keeps multiplicity $v$ in the displayed expression, since its leading term acquires the nonzero factor $L+v$. The two endpoints represent the same point of $\U$. This counts at least $r+1$ zeros.
+\end{proof}
+Starting with $f=1$ gives an immediate consequence. If all the linear factors of $f$ have their zeros on $\U$, then all zeros of $\D_{m,N}f$ lie on $\U$. More generally one can start with a self-inversive factor of degree two and then insert $N-2$ unit-circle factors. The output has at most two zeros off the circle. This last conclusion allows a ternary factor whose own zeros have unequal absolute values.
+\newpage
+\section{The ternary and quaternary families}
+Write $z=\sqrt q\,T$. In Type III let $n=12k+4\nu$, $m=3k-1$, $0\le\nu\le2$. For $k\ge1$, Duursma's coefficient identity \cite{du03,joy} gives, up to a nonzero scalar,
+\begin{align}
+(1+z^2)P(z/\sqrt3)&=\D_{m,N}F(z),\qquad N=2m+4\nu,\label{tern}\\
+ F(z)&=(1+\sqrt3z+z^2)^m\big[(1+z^2)(1+4z/\sqrt3+z^2)\big]^\nu.\nonumber
+\end{align}
+Indeed the residual Gleason factor is $(1+T)^4+8(1+T)T^3=(1+T)(1+3T)(1+3T^2)$. For $\nu=0$ all input zeros are on $\U$, so Lemma~\ref{rolle} gives the assertion.
+
+For $\nu=1$, begin with the exceptional quadratic $1+4z/\sqrt3+z^2$. Each of the other $2m+2$ linear factors has its zero on $\U$. By the lemma, $R=\D_{m,N}F$ has at most two off-circle zeros. It is real and reciprocal, with positive coefficients. A nonreal off-circle zero would give four distinct zeros by conjugation and reciprocity. A remaining possibility is a negative real reciprocal pair. Such a pair contributes a negative factor to $R(-1)$, while every conjugate pair on $\U$ contributes a positive factor if $R(-1)\ne0$. The leading coefficient is positive. Thus $R(-1)>0$ will finish the proof.
+
+By the beta integral, $R(-1)/(2m+N+1)!$ is the integral over $0\le t\le1$ of
+\[
+ [u(1-Au)]^m(1-2u)(1-Bu),\qquad
+ u=t(1-t),\quad A=2+\sqrt3,\quad B=2+4/\sqrt3.
+\]
+This follows by expanding $(1-t)^N F(-t/(1-t))$ and integrating against $u^m$. The base $u(1-Au)$ is nonnegative throughout. On $[1/8,1/4]$ and its reflection about $1/2$, one has $7/64\le u\le3/16$. Since $A<15/4$, concavity gives $u(1-Au)>1/20$ by checking the two endpoints. As $B<13/3$, the remaining factor is at least $(5/8)(3/16)=15/128$. These intervals have total length $1/4$.
+
+The negative part lies in $u>1/B>3/13$, hence in $1/4<t<3/4$. There $u(1-Au)\le u(1-11u/3)\le6/169<1/20$, by monotonicity on $[3/13,1/4]$. Also $(1-2u)(Bu-1)<(7/13)(1/12)$. The integral is therefore at least
+\[
+ \left(\frac1{20}\right)^m\left(\frac{15}{512}-\frac7{312}\right)>0.
+\]
+For $n=12k-4$, Okuda's length reduction \cite{okuda} gives $P_{12k-4}(T)=(1-3T+3T^2)P_{12k}(T)$ in the normalization \eqref{def}. Indeed the normalized operator $\partial_x(\partial_x^3+\partial_y^3)$ acts on powers in \eqref{def} with symbol $T(T^3+(1-T)^3)$. The first $T$ accounts for the shift in $n-d$. The extra quadratic has both zeros on the required circle. This settles $\nu=2$, including length eight. Length four has constant zeta polynomial.
+\newpage
+In Type IV write $n=6k+2\nu$, $m=2k-1$, $0\le\nu\le2$. The corresponding identity for $k\ge1$ is
+\[
+ (1+z)P(z/2)\ \propto\ \D_{m,m+2\nu}\big[(1+z)^m(1+z+z^2)^\nu\big].
+\]
+Each input factor has unit-circle zeros. Lemma~\ref{rolle} proves the assertion for every $\nu$. At lengths two and four the zeta polynomials are proportional to $1$ and $1-2T+4T^2$, respectively. This proves Theorem~\ref{main}.
+
+\section{An exhaustive proof for nonnegative enumerators}
+Zhang \cite{zhang} proved that the extremal weight enumerator has a negative coefficient at and beyond the cutoff in each residue class. For $n=hi+s\nu$ with period $h$ and length step $s$ as on page 1, the table gives the first excluded $i$ in order of increasing $\nu$. Each remaining positive length determines a unique extremal polynomial in its ring.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Type & First excluded indices & Pairs checked & Largest $n$ & Zeros counted\\\midrule
+I & $4,5,6,7$ & 21 & 54 & 242\\
+II & $154,159,164$ & 476 & 3928 & 604368\\
+III & $70,75,78$ & 222 & 932 & 49194\\
+IV & $17,20,22$ & 58 & 130 & 1126\\\midrule
+All & & 777 & & 654930\\\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{verify.py} builds $W(1,y)$ by triangular elimination in the Gleason basis. With $Y=y^b$, the first and second generators at $x=1$ are $(1+Y,Y(1-Y)^2)$, $(1+14Y+Y^2,Y(1-Y)^4)$, $(1+8Y,Y(1-Y)^3)$, and $(1+3Y,Y(1-Y)^2)$ in type order. Their original degree ratios are $4,3,3,3$. The $j$th basis element begins with $Y^j$ of coefficient one, so successive subtraction eliminates all weights below $d$.
+
+For an independent computation of $P$ directly from \eqref{def}, write $P(T)/(1-qT)=\sum_i u_iT^i$. Then
+\begin{equation}
+ u_i=\frac{[v^{n-d-i}]W_y(1+v,1)}
+ {(q-1)n\binom{n-1}{d+i-1}},\qquad 0\le i\le 2g.\label{direct}
+\end{equation}
+To see this, differentiate \eqref{def} in $y$, cancel the factor $1-T$, and substitute $x=1+v,\ y=1$. Comparing the coefficient of $v^{n-d-i}$ gives \eqref{direct}. This uses only integer polynomial operations and rational division. The program normalizes $P(0)=1$ for the root count and verifies reciprocity coefficient by coefficient.
+
+For $\theta\in[0,\pi]$, the function $e^{-ig\theta}P(e^{i\theta}/\sqrt q)$ is real. A discrete Fourier transform with Arb interval arithmetic evaluates its Laurent expansion at dyadic angular mesh points. Only strict signs from intervals excluding zero count. In each case there are $g$ changes of sign, giving $g$ distinct open upper-semicircle zeros and their $g$ conjugates. They exhaust the degree and are simple. This implements the circle sign-counting argument also used in the suggested Weng repository \cite{weng}. Genus zero is checked directly.
+\newpage
+\section{What remains for binary virtual enumerators}
+Put $U(z)=1+3z/\sqrt2+z^2$ and $V(z)=1+\sqrt2 z+z^2$. For Type I with $n=8k+2\nu$, $k\ge1$, put $m=2k-1$. The input to $\D_{m,2m+2\nu}$ is $U^mV^\nu$, and the output is proportional to $P(z/\sqrt2)$ \cite{du03,joy}. The two zeros of $V$ lie on $\U$. It follows from Lemma~\ref{rolle} that a proof for $n=8k$ would settle every Type I length in the same block. The initial lengths $2,4,6$ are covered by Theorem~\ref{finite}.
+
+For Type II with $n=24k+8\nu$, $k\ge1$, put $m=4k-1$ and
+\[
+ B(z)=(1+t)^8+14(1+t)^4t^4+t^8,\qquad t=z/\sqrt2.
+\]
+Here the input is $U^m V^m B^\nu$ and the output is proportional to $(1-\sqrt2z+z^2)P(z/\sqrt2)$. Hence the same Type I assertion about $\D_{m,2m}(U^m)$ also implies the Type II class $24k$. At $\nu=1,2$, the additional factors $B^\nu$ require further control.
+
+\subsection*{Exclusion of real zeros in every binary length}
+Both transformed inputs have positive coefficients. It suffices by reciprocity to exclude $z=-y$ for $0\le y\le1$. In the beta integral use $a=1-t$, $b=yt$, $u=t(1-t)$ and $\delta=3/\sqrt2-2<1/8$. The homogenized factors are
+\begin{align*}
+ U_h&=(a-b)^2-\delta ab,\qquad V_h=a^2-\sqrt2 ab+b^2,\\
+ B_h&=(a-b/\sqrt2)^8+14(a-b/\sqrt2)^4(b/\sqrt2)^4+(b/\sqrt2)^8.
+\end{align*}
+The integrand is $(uU_h)^m V_h^\nu$ in Type I and $(uU_h)^m V_h^m B_h^\nu$ in Type II. Each is positive on a neighborhood of $t=0$ in the open interval. Only $U_h$ can change its sign.
+
+Where $U_h<0$, one has $1/\sqrt2<b/a<\sqrt2$, hence $a<\sqrt2 t$ and $a<3/5$. It follows that
+\[
+ u|U_h|\le\delta u^2<1/128,\qquad V_h\le a^2<9/25,\qquad B_h\le a^8<(3/5)^8.
+\]
+The last bound follows by expanding $a^8$ as $((a-b/\sqrt2)+b/\sqrt2)^8$ with both terms nonnegative. On $J=[1/10,1/5]$ one has $a-b\ge3/5$, $u\ge9/100$, $ab\le4/25$, and $a\ge4/5$. Consequently
+\[
+ uU_h\ge(9/100)(17/50)>3/128,\qquad V_h\ge 10/25>9/25,\qquad B_h\ge(3/5)^8 .
+\]
+For $m\ge3$, the positive integral on $J$ alone exceeds the entire negative contribution, since $|J|\,3^m>1$. The remaining small binary lengths are in the finite verification, which puts all their zeros in the open upper and lower semicircles. The Type II auxiliary quadratic is positive on the real axis. This proves the claimed exclusion.
+
+\newpage
+\subsection*{The remaining zero-location question}
+The two zeros of $U$ are $-\sqrt2$ and $-1/\sqrt2$. Their multiplicities grow with $m$, so the bound on the number of off-circle zeros used for Type III gives no uniform conclusion for this binary input. The remaining unrestricted conjecture is equivalent to checking the Type I class $8k$ and the two Type II classes $24k+8$ and $24k+16$ for all $k\ge1$. By the real-axis exclusion and the functional equation, any off-circle zero in these classes belongs to a quartet of distinct nonreal zeros.
+
+\begin{thebibliography}{9}\small
+\bibitem{du01} I. Duursma, \href{https://doi.org/10.1016/S0166-218X(00)00344-9}{From weight enumerators to zeta functions}, Discrete Appl. Math. 111 (2001), 55--73.
+\bibitem{du03} I. Duursma, \href{https://doi.org/10.1016/S0012-365X(02)00683-0}{Extremal weight enumerators and ultraspherical polynomials}, Discrete Math. 268 (2003), 103--127.
+\bibitem{joy} D. Joyner, \href{https://yetanothermathblog.com/wp-content/uploads/2016/07/polynomials-survey2c-springer.pdf}{Zeros of some self-reciprocal polynomials}, Theorem 2, for the coefficient formulas up to scalar in each length class.
+\bibitem{okuda} T. Okuda, \href{https://www.kurims.kyoto-u.ac.jp/~kenkyubu/bessatsu/open/B20/pdf/B20_005.pdf}{Relation between zeta polynomials and differential operators on some invariant rings}, RIMS K\^oky\^uroku Bessatsu B20 (2010), concluding length reductions.
+\bibitem{zhang} S. Zhang, \href{https://doi.org/10.1016/S0166-218X(98)00131-0}{On the nonexistence of extremal self-dual codes}, Discrete Appl. Math. 91 (1999), 277--286.
+\bibitem{weng} C. D. Long, \href{https://github.com/long-mathematics/weng-higher-rank-zeta}{The Riemann hypothesis for pure higher-rank zeta functions of curves of genus at least three}, research repository (2026).
+\end{thebibliography}
+\end{document}
