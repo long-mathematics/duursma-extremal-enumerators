@@ -40,6 +40,14 @@ def check_exceptional_factors():
     constant = 9*m**4 + 114*m**3 + 531*m**2 + 1074*m + 792
     assert linear**2 - 4*256*constant == 2048*(6*m**3 + 69*m**2 + 261*m + 326)
 
+    # Exact signs at the three test points in the shift-coordinate proof.
+    vertex = 3*m**2 + 21*m + 38
+    endpoint = 4*(m+4)**2
+    assert endpoint - vertex == m**2 + 11*m + 26
+    assert constant - vertex**2 == -2*(6*m**3 + 69*m**2 + 261*m + 326)
+    assert endpoint**2 - 2*vertex*endpoint + constant == prod(m+j for j in range(1, 5))
+    assert 4*(m+2)**2 - (3*m**2 + 13*m + 14) == (m+1)*(m+2)
+
 
 def euler_numerator(m, nu, is_type_ii, degree):
     """Return (1-u)^p sum c(j) u^j for the factorial moment polynomial c."""

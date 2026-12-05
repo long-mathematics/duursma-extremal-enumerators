@@ -118,13 +118,21 @@ Here $k\ge1$. Each input is real and reciprocal. Since $V$ has both zeros on the
 
 Let $D(x)=1-\sqrt2 x+x^2$ and $E=x\,d/dx$. The order of decay of a rational function $f(x)=p(x)/D(x)^s$ at infinity is $d=2s-\deg p$ when $p\ne0$.
 \begin{lemma}\label{euler}
-Suppose $s\ge1$, $p$ is a real polynomial with only real zeros, and $d>0$. For each real $a$ with $0<a\le d$, the numerator of $(E+a)f$ has only real zeros.
+Suppose $s$ is a positive integer, $p$ is a nonzero real polynomial with only real zeros, and $d>0$. For each real $a$ with $0<a\le d$, the numerator of $(E+a)f$ has only real zeros.
 \end{lemma}
 \begin{proof}
-There is no cancellation at either pole of $f$, since $E$ raises its order there by one. Write $n=\deg p$ and let $r_0,r_+,r_-$ count its zeros at zero and on the two open half-lines, with multiplicity. When $a<d$, the function $|x|^a f(x)$ vanishes at both ends of each open half-line, using its limits at zero and infinity. Its critical points there are the zeros of $(E+a)f$. Rolle's theorem, including the zeros inherited at a multiple root, gives at least $r_++1$ and $r_-+1$ zeros on the respective half-lines. The zero at the origin keeps its multiplicity $r_0$ because its leading coefficient is multiplied by $a+r_0$. These $n+2$ real zeros exhaust the numerator degree, which is $n+2$ since $a<d$.
+In the denominator $D^{s+1}$, the numerator of $(E+a)f$ is
+\[
+ N_a=(xp'+ap)D-sxpD'.
+\]
+At each zero $\xi$ of $D$, its value is $-s\xi p(\xi)D'(\xi)\ne0$, so no pole cancels. With $n=\deg p$, its coefficient at $x^{n+2}$ is $(a-d)\operatorname{lc}(p)$.
 
-For $a=d$, take $a$ increasing to $d$ from below. In the common denominator $D^{s+1}$, the numerator depends linearly on $a$ and converges coefficientwise to a nonzero polynomial, since the poles persist. If this limit had a nonreal zero, a small closed disk about it disjoint from the real axis, with no zeros on its boundary, would contain a zero for all sufficiently close $a$ by Rouch\'e's theorem. The strict case excludes this. A drop in numerator degree at $a=d$ therefore causes no difficulty.
+First suppose $0<a<d$. On each open half-line the derivative of $|x|^a f(x)$ is $|x|^a(E+a)f(x)/x$. The function has limit zero at both ends. More explicitly, substitute $x=\pm t/(1-t)$, $0<t<1$, and extend continuously by zero at $t=0,1$. If a half-line contains $r$ zeros counted with multiplicity and $j$ distinct zeros, Rolle's theorem supplies one critical point in each of the $j+1$ gaps. The multiple zeros supply another $r-j$. This gives $r+1$ zeros of $N_a$ on that half-line, including when $r=0$. A zero of multiplicity $r_0$ at the origin retains that multiplicity because its leading term in $f$ acquires the factor $a+r_0$. Altogether these $n+2$ real zeros exhaust $\deg N_a$.
+
+For $a=d$ the leading coefficient just calculated vanishes. As $a$ increases to $d$, the polynomials $N_a$ converge coefficientwise to $N_d$, which is nonzero by its value at $\xi$. A finite nonreal zero of $N_d$ would lie in a disk disjoint from the real axis with no zeros on its boundary. Rouch\'e's theorem would give a zero there for nearby $a<d$, contrary to the strict case. This proves the assertion even when the degree drops by more than one.
 \end{proof}
+
+The decay restriction matters. For $f=1/D$ one has $d=2$, whereas the numerator of $(E+3)f$ is $(x-\sqrt2)^2+1$.
 
 \subsection{The integral between two adjacent vertices of a square}
 
@@ -154,7 +162,12 @@ The map $z\mapsto x$ takes $|z|=1$ bijectively to $\mathbb{RP}^1$. For example i
  R(z)\ \propto\ z^{m+N+1}(1-\eta z)^{-(L+2)}S(x),\qquad
  S(x)=\int_1^i\frac{H(u)}{(1-\bar\eta x u)^{L+2}}\,du .\label{edge}
 \end{equation}
-Indeed $du/dv=(\eta-\bar\eta)/L_-^2$ and $(v+z)/L_-=(1-\bar\eta z)(u-w)/(\eta-\bar\eta)$. Since $\deg H\le L$, the differential in \eqref{edge} has zero residue at its only possible finite pole. Its primitive in $u$ is rational for $x\ne0$. Thus the contour can be changed with the endpoints fixed while avoiding the pole, and the identity extends rationally from positive $z$. We have $R(0)\ne0$. The exceptional values $z=\eta,\bar\eta$ lie on the circle. It therefore suffices to prove that $S$ has only real finite zeros.
+Indeed $du/dv=(\eta-\bar\eta)/L_-^2$ and $(v+z)/L_-=(1-\bar\eta z)(u-w)/(\eta-\bar\eta)$. Since $\deg H\le L$, the differential in \eqref{edge} has zero residue at its only possible finite pole. Its primitive in $u$ is rational for $x\ne0$. Thus the contour can be changed with the endpoints fixed while avoiding the pole, and the identity extends rationally from positive $z$. The zeros can also be tracked in the projective coordinate without dividing by $z$. Put $K=m+N+1$. Substitution of the inverse map into \eqref{edge} gives
+\begin{equation}
+ D(x)^K S(x)\ \propto\ (1-\eta x)^N R\!\left(\frac{\eta-x}{1-\eta x}\right).
+ \label{projective}
+\end{equation}
+Indeed $D(x)=(x-\eta)(x-\bar\eta)$ and $2K-(L+2)=N$. The right side is the degree-$N$ homogenization of $R$ evaluated at $(\eta-x,1-\eta x)$. At $x=\eta,\bar\eta$ its values are nonzero by the constant and leading coefficients of $R$. Every other finite nonreal $x$ is an ordinary point of \eqref{projective}. The point $x=\infty$ corresponds to $z=\bar\eta$ on the circle. Thus it is enough to show that the finite zeros of $S$ are real.
 
 \subsection{The multiplier for the two radial integrals}
 
@@ -181,27 +194,48 @@ For Type I the last removed integer is $4m+1=L+1$. For Type II it is $5m+8\nu+1\
 \end{equation}
 Indeed the Taylor coefficients of $1/D$ and $x/D$ are proportional to $\sin((j+1)\pi/4)$ and $\sin(j\pi/4)$, respectively. In Type II, $b_0+1=4k$, so the latter sine has the required phase up to sign.
 
-Apply the integer factors in increasing order. At infinity, the $x^{-h}$ coefficient of $1/D$ vanishes for $h\equiv1\pmod4$, and that of $x/D$ vanishes for $h\equiv0\pmod4$. This follows by replacing $x$ with $1/x$ in the Taylor series. Accordingly every removed index has zero Laurent coefficient from the start. An applied factor $E+h$ annihilates the term $x^{-h}$, and no Euler factor introduces any previously absent Laurent term. Just before index $h$ is applied, the decay order is therefore at least $h$. Lemma~\ref{euler} preserves real-rootedness at every step. After the last integer factor the decay order is at least $L+2$. This finishes Type I and Type II with $\nu=0$, since $M_0=1$.
+Write $s(x)=\sum_{h\ge1} c_h x^{-h}$ at infinity. Substitution of $1/x$ into the Taylor series gives the exact coefficients
+\[
+ c_h=\frac{1}{\sin(\pi/4)}
+ \begin{cases}
+  \sin((h-1)\pi/4)&\text{in Type I},\\
+  \sin(h\pi/4)&\text{in Type II}.
+ \end{cases}
+\]
+Apply the integer factors in increasing order. Just before the factor $E+h$, the coefficient of $x^{-j}$ is
+\[
+ c_j\prod_{\substack{t\in J\\t<h}}(t-j).
+\]
+For $1\le j<h$, it vanishes either because $j\in J$ has already been used, or because a removed index has $c_j=0$. Hence the current decay order is at least $h$, as Lemma~\ref{euler} requires. The pole at each root of $D$ persists at every step, so the rational function stays nonzero.
+
+After all integer factors, the exact decay order $d_*$ is the first $j>L+1$ with $c_j\ne0$ because none of the factors $t-j$ can then vanish. In Type I, $L=4m$, giving $d_*=L+2$. In Type II, $L=6m+8\nu\equiv2\pmod4$, giving $d_*=L+3$. The integer factors alone finish Type I and Type II with $\nu=0$ since $M_0=1$.
 
 \subsection{The two remaining Type II residues}
 
-The additional derivatives in \eqref{multipliers} also satisfy Lemma~\ref{euler}. For $\nu=1$, setting $v=y+(m+2)/2$ gives
+It remains to locate every shift $a$ in the factorization into operators $E+a$. By \eqref{multipliers} these shifts are the zeros of $G_\nu(a)=M_\nu((m+1-a)/4)$. For $\nu=1$, expansion of the rising-factorial formula gives
 \[
- M_1(y)=16v^2-(3m^2+13m+14).
+ G_1(a)=(a-3m-5)^2-(3m^2+13m+14).
 \]
-For $\nu=2$, set $v=y+(m+4)/2$. Direct expansion gives
-\[
- M_2(y)=256v^4-32(3m^2+21m+38)v^2
-               +3(m+2)(m+3)(m+4)(3m+11).
-\]
-The discriminant of this quadratic in $v^2$ equals
-$2048(6m^3+69m^2+261m+326)>0$. Its two roots are positive by their sum and product. Thus $M_\nu$ has $2\nu$ real zeros for each $\nu=1,2$. The rising-factorial formula gives $M_\nu(y)>0$ for $y\ge0$. The centered formulas are even in $v$, so every zero $y_*$ satisfies $-m-2\nu<y_*<0$.
+The subtracted quantity is positive and smaller than $4(m+2)^2$, with difference $(m+1)(m+2)$. Both shifts therefore satisfy $|a-3m-5|<2(m+2)$.
 
-Each remaining Euler factor is proportional to $E+a$ with
+For $\nu=2$, put $t=(a-3m-9)^2$. The same expansion gives
+\begin{align*}
+ G_2(a)&=Q(t)=t^2-2At+C,\\
+ A&=3m^2+21m+38,\qquad C=3(m+2)(m+3)(m+4)(3m+11).
+\end{align*}
+Set $B_*=4(m+4)^2$. We have $A>0$ and $B_*-A=m^2+11m+26>0$. The following three values locate both zeros of $Q$.
+\begin{align*}
+ Q(0)&=C>0,\\
+ Q(A)&=-2(6m^3+69m^2+261m+326)<0,\\
+ Q(B_*)&=(m+1)(m+2)(m+3)(m+4)>0 .
+\end{align*}
+There is one zero in $(0,A)$ and one in $(A,B_*)$. Each gives two distinct real shifts satisfying $|a-3m-9|<2(m+4)$.
+
+In both cases every shift therefore satisfies
 \[
- 0<m+1<a=m+1-4y_*<5m+8\nu+1<L+2.
+ m+1<a<5m+8\nu+1=d_*-(m+2).
 \]
-Its shift is strictly below the current decay order, which therefore stays unchanged. Lemma~\ref{euler} proves real-rootedness after all these factors. Equation~\eqref{edge} puts every zero of $R$ on $|z|=1$. This settles $n=24k+8$ and $24k+16$ for every $k\ge1$.
+If the leading Laurent term is $c x^{-d_*}$, applying $E+a$ gives leading term $(a-d_*)c x^{-d_*}$. Thus every residual factor preserves both the exact decay order and, by Lemma~\ref{euler}, the real-rootedness of the numerator. Equation~\eqref{projective} puts every zero of $R$ on the circle. This closes both classes $n=24k+8$ and $24k+16$ for all $k\ge1$.
 
 For completeness, at Type I lengths $2,4,6$ the scaled zeta polynomials are proportional to $1$, $1+z^2$, $1+z^4$, respectively. At Type II lengths $8,16$ they are proportional to $V(z)$ and $V(z)(z^8-z^4+1)$, respectively, by \eqref{def}. The last factor divides $z^{12}+1$. This completes the binary proof, including the initial lengths.
 
@@ -268,6 +302,8 @@ To see this, differentiate \eqref{def} in $y$, cancel the factor $1-T$, and subs
 
 For $\theta\in[0,\pi]$, the function $e^{-ig\theta}P(e^{i\theta}/\sqrt q)$ is real. A discrete Fourier transform with Arb interval arithmetic evaluates its Laurent expansion at dyadic angular mesh points. Only strict signs from intervals excluding zero count. In each case there are $g$ changes of sign, giving $g$ distinct open upper-semicircle zeros and their $g$ conjugates. They exhaust the degree and are simple. This implements the circle sign-counting argument also used in the suggested Weng repository \cite{weng}. Genus zero is checked directly.
 The companion program \texttt{verify\_binary.py} checks the two residual multipliers and the quartic discriminant identically in $m$. It also compares the full rational transform in \eqref{edge}--\eqref{multipliers} with a direct Gleason computation of $P$ in Type I at $8k$ and Type II at $24k,24k+8,24k+16$, for $1\le k\le6$. These 24 polynomial comparisons are exact over $\mathbb Q(i)$ in the coordinate $x/\eta$.
+
+A separate check in \texttt{audit\_binary.py} constructs $P$ by matching the coefficient of $x^{n-d-i}y^{d+i}$ directly in \eqref{def}. It then writes $P(T)=T^g H(2T+1/T)$ using reciprocity. A rational Sturm count places all $g$ zeros of $H$ in $(-r,r)$ with $r=2828427/10^6<2\sqrt2$. Each gives two distinct critical-circle zeros of $P$ by solving $2T^2-xT+1=0$. This certifies 614 zeros at all 35 even Type I lengths through 70 and 1788 zeros at all 26 Type II lengths through 208, independently of the integral and the Euler operators.
 
 \section{The real points on the binary critical circle}
 In fact no binary zeta zero is real. To see this independently, recall the polynomials $U,V,B$ from Section~\ref{sec:binary}. Both transformed inputs have positive coefficients. Their transformed outputs have positive coefficients as well. It suffices by reciprocity to exclude $z=-y$ for $0\le y\le1$. In the beta integral use $a=1-t$, $b=yt$, $u=t(1-t)$ and $\delta=3/\sqrt2-2<1/8$. The homogenized factors are
